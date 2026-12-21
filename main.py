@@ -14,6 +14,9 @@ def write_entry() -> str:
     assert 1 <= len(LINE) <= 280, len(LINE)
     assert "\n" not in LINE and "\r" not in LINE
     assert LINE == LINE.strip() and LINE
+    # The excuse must stay in the cat's unrepentant voice: first person,
+    # no apology sneaking in.
+    assert LINE.startswith("I ") and "sorry" not in LINE.lower()
 
     out_dir = "/output" if os.path.isdir("/output") and os.access("/output", os.W_OK) else "."
     target = os.path.join(out_dir, "entry.txt")
